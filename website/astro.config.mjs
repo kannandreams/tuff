@@ -18,6 +18,7 @@ export default defineConfig({
       favicon: '/favicon.svg',
       customCss: ['./src/styles/custom.css'],
       components: {
+        Head: './src/components/Head.astro',
         SocialIcons: './src/components/SocialIcons.astro',
       },
       // Starlight emits a large-image Twitter card but no image, so a shared

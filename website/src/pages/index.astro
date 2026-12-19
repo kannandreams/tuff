@@ -8,10 +8,86 @@ import { Code } from 'astro:components';
 // one runs under pytest, the Rust one is compiled in tuff-packs' examples.
 import pythonExample from '../data/sdk/install.py?raw';
 import rustExample from '../data/sdk/install.rs?raw';
+import { faq } from '../data/faq';
 
 
 const docs = '/getting-started';
-const description = 'Manage project-owned skills, tools, hooks, MCP servers, and policies for coding agents.';
+const title = 'Tuff: manage skills, MCP servers, and hooks for coding agents';
+const description = 'Tuff is an open source CLI and SDK that installs, versions, and governs skills, MCP servers, hooks, and policies for Claude Code, Codex, Cursor, and OpenCode.';
+const site = 'https://tuffcli.dev/';
+const repo = 'https://github.com/kannandreams/tuff';
+const author = { '@type': 'Person', '@id': `${site}#author`, name: 'Kannan Kalidasan', url: 'https://github.com/kannandreams' };
+
+// Structured data for search engines and AI answer engines: the site, the
+// software it describes, and the questions answered at the end of the page.
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'WebSite',
+      '@id': `${site}#website`,
+      url: site,
+      name: 'Tuff',
+      description,
+      inLanguage: 'en',
+      publisher: { '@id': `${site}#author` },
+    },
+    author,
+    {
+      '@type': 'SoftwareApplication',
+      '@id': `${site}#software`,
+      name: 'Tuff',
+      alternateName: 'tuffcli',
+      description,
+      url: site,
+      applicationCategory: 'DeveloperApplication',
+      applicationSubCategory: 'Command line tool',
+      operatingSystem: 'macOS, Linux',
+      license: 'https://opensource.org/licenses/MIT',
+      isAccessibleForFree: true,
+      offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+      downloadUrl: `${site}installation/`,
+      installUrl: `${site}installation/`,
+      softwareHelp: `${site}getting-started/`,
+      releaseNotes: `${site}changelog/`,
+      image: `${site}img/tuff-readme-banner.png`,
+      author: { '@id': `${site}#author` },
+      sameAs: [
+        repo,
+        'https://crates.io/crates/tuffcli',
+        'https://pypi.org/project/tuffcli/',
+        'https://marketplace.visualstudio.com/items?itemName=kannandreams.tuff',
+      ],
+      featureList: [
+        'Install skills, tools, MCP servers, hooks, and policies from local directories, Git repositories, OCI registries, and an MCP catalog',
+        'Write each capability in the native format of Claude Code, Codex, Cursor, OpenCode, and Pi',
+        'Record every installed capability in a tuff.lock file',
+        'Show drift from the installed baseline with tuff diff and fail CI with tuff check',
+        'Compile one policy into the permission rules of several coding agents',
+        'Python and Rust SDKs that plan and apply pack installs',
+      ],
+    },
+    {
+      '@type': 'SoftwareSourceCode',
+      '@id': `${site}#source`,
+      name: 'Tuff source code',
+      codeRepository: repo,
+      programmingLanguage: 'Rust',
+      license: 'https://opensource.org/licenses/MIT',
+      author: { '@id': `${site}#author` },
+      targetProduct: { '@id': `${site}#software` },
+    },
+    {
+      '@type': 'FAQPage',
+      '@id': `${site}#faq`,
+      mainEntity: faq.map((item) => ({
+        '@type': 'Question',
+        name: item.question,
+        acceptedAnswer: { '@type': 'Answer', text: item.answer },
+      })),
+    },
+  ],
+};
 ---
 
 <html lang="en">
@@ -20,19 +96,26 @@ const description = 'Manage project-owned skills, tools, hooks, MCP servers, and
     <meta name="viewport" content="width=device-width" />
     <meta name="description" content={description} />
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="Tuff - Manage and govern agent capabilities." />
+    <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content="https://tuffcli.dev/" />
     <meta property="og:site_name" content="Tuff" />
     <meta property="og:image" content="https://tuffcli.dev/img/tuff-readme-banner.png" />
     <meta property="og:image:width" content="1950" />
     <meta property="og:image:height" content="807" />
+    <meta property="og:image:alt" content="Tuff - Manage and govern agent capabilities." />
+    <meta property="og:locale" content="en" />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content="https://tuffcli.dev/img/tuff-readme-banner.png" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
     <link rel="canonical" href="https://tuffcli.dev/" />
+    <link rel="alternate" type="application/rss+xml" title="Tuff blog" href="https://tuffcli.dev/blog/rss.xml" />
     <link rel="sitemap" href="/sitemap-index.xml" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <title>Tuff - Manage and govern agent capabilities.</title>
+    <title>{title}</title>
+    <script type="application/ld+json" set:html={JSON.stringify(structuredData).replace(/</g, '\\u003c')} />
   </head>
   <body class="tuff-standalone">
     <SiteNav current="/" />
@@ -181,12 +264,25 @@ const description = 'Manage project-owned skills, tools, hooks, MCP servers, and
         </div>
       </section>
 
-      <section class="tuff-section tuff-section--last">
+      <section class="tuff-section">
         <div class="tuff-section-head"><div class="tuff-section-label">//day two</div><h2>Operational Features</h2><p>The parts that matter after day one.</p></div>
         <div class="tuff-why-grid">
           <div><b>01</b><strong>CI Integration</strong><p>Run the check in CI and fail the build on drift, not after it's already shipped.</p><a class="tuff-button tuff-button--primary tuff-feature-button" href="/cli/ci/#ci-with-github-actions">GitHub Actions</a></div>
           <div><b>02</b><strong>Tuff Skills</strong><p>Tuff ships as a skill itself. The agent learns the CLI and hook spec on install, so it writes manifests and runs commands for you instead of you doing it by hand.</p><a class="tuff-button tuff-button--primary tuff-feature-button" href="/getting-started">tuff init</a></div>
           <div><b>03</b><strong>Audit Reports</strong><p>Generate a full report of every installed capability, its source, and its policy status, right from the CLI, no hosted service required.</p><a class="tuff-button tuff-button--primary tuff-feature-button" href="/cli/inspect/#tuff-generate">tuff generate report</a></div>
+        </div>
+      </section>
+
+      <section class="tuff-section tuff-section--last" id="faq">
+        <div class="tuff-section-head"><div class="tuff-section-label">//faq</div><h2>Questions about Tuff</h2></div>
+        <div class="tuff-faq">
+          {faq.map((item) => (
+            <div class="tuff-faq-item">
+              <h3>{item.question}</h3>
+              <p>{item.answer}</p>
+              <a href={item.link.href}>{item.link.label} <span aria-hidden="true">→</span></a>
+            </div>
+          ))}
         </div>
       </section>
     </main>

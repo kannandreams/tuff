@@ -48,7 +48,7 @@ const harnesses = ['claude', 'codex', 'cursor', 'opencode'];
 {part === 'hero' && (
 <section class="tuff-hero hs">
   <div class="tuff-hero-main hs-main">
-    <h1 class="tuff-wordmark">t<span>u</span>ff</h1>
+    <h1 class="tuff-wordmark">t<span>u</span>ff<span class="hs-sr">: package manager for coding agent capabilities</span></h1>
     <div class="hs-headlines">
       <h2 class="hs-roll">
         <span class="hs-roll-slot">
@@ -58,6 +58,7 @@ const harnesses = ['claude', 'codex', 'cursor', 'opencode'];
           <span class="hs-roll-item" data-hs-roll=3>Govern them everywhere<i>.</i></span>
         </span>
       </h2>
+      <p class="hs-lede">Tuff is an open source CLI and SDK that installs, versions, and governs the skills, tools, MCP servers, hooks, and policies of coding agents such as Claude Code, Codex, Cursor, and OpenCode.</p>
     </div>
     <div class="tuff-hero-actions">
       <a class="tuff-button tuff-button--primary" href={docs}>Start managing <span aria-hidden="true">→</span></a>
@@ -222,6 +223,8 @@ const harnesses = ['claude', 'codex', 'cursor', 'opencode'];
   .hs-new:hover { color: var(--tuff-text); }
   .hs-new:hover i { transform: translateX(2px); }
   .hs-headlines { margin-top: 1.4rem; }
+  .hs-lede { max-width: 34rem; margin: .8rem 0 0; color: var(--tuff-dim); font-family: 'Geist', system-ui, sans-serif; font-size: .95rem; line-height: 1.6; }
+  .hs-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; }
   .hs :global(.tuff-button--quiet:hover) { border-color: var(--g); color: var(--g); }
   .hs-install { display: flex; align-items: center; gap: .6rem; max-width: 22rem; margin-top: 1.4rem; padding: .75rem .9rem; border: 1px solid #343934; border-radius: .4rem; background: #1b1e1b; box-shadow: 0 1rem 2.5rem rgba(38, 31, 22, .1); font-family: 'JetBrains Mono', monospace; font-size: .85rem; }
   .hs-install > span { color: var(--g-dark); }
