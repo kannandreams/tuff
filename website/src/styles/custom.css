@@ -635,6 +635,10 @@ div.tuff-cap-card--next:hover .tuff-cap-icon { border-color: #3d423d; color: #d9
 .sl-blog-preview .sl-blog-preview-footer::after { margin-left: auto; color: var(--blog-card-accent); content: 'Read post →'; font-family: 'JetBrains Mono', monospace; font-size: .75rem; font-weight: 500; transition: transform .15s ease; }
 .sl-blog-preview:hover .sl-blog-preview-footer::after { transform: translateX(.2rem); }
 .tuff-why-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; }
+.tuff-faq { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2rem 3rem; }
+.tuff-faq-item h3 { margin: 0 0 .45rem; color: var(--tuff-text); font-size: 1.05rem; font-weight: 600; }
+.tuff-faq-item p { margin: 0; color: var(--tuff-dim); font-family: 'Geist', system-ui, sans-serif; font-size: 14px; line-height: 1.65; }
+.tuff-faq-item a { display: inline-block; margin-top: .45rem; color: var(--tuff-accent); font-family: 'JetBrains Mono', monospace; font-size: .72rem; }
 .tuff-why-grid > div { display: flex; flex-direction: column; }
 .tuff-why-grid b { margin-bottom: .65rem; color: var(--tuff-accent); font-size: .7rem; font-weight: 500; }
 .tuff-why-grid strong { margin-bottom: .45rem; font-size: 1.1rem; font-weight: 600; }
@@ -689,7 +693,7 @@ div.tuff-cap-card--next:hover .tuff-cap-icon { border-color: #3d423d; color: #d9
   .tuff-standalone-footer { flex-direction: column; }
   .tuff-hero { padding-top: 3.5rem; padding-bottom: 2.5rem; }
   .tuff-section { padding-top: 2.5rem; padding-bottom: 2.5rem; }
-  .tuff-cap-grid, .tuff-why-grid { grid-template-columns: 1fr; }
+  .tuff-cap-grid, .tuff-why-grid, .tuff-faq { grid-template-columns: 1fr; }
   .tuff-steps-grid { grid-template-columns: 1fr 1fr; gap: 1.4rem 1rem; }
   .tuff-cap-card { min-height: auto; }
   .tuff-terminal { font-size: .65rem; }

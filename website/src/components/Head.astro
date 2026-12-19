@@ -1,0 +1,45 @@
+---
+// Starlight's <head>, plus schema.org structured data for search engines and
+// AI answer engines on each docs page: a TechArticle and a breadcrumb trail.
+// Blog pages are left out because starlight-blog adds its own.
+import Default from '@astrojs/starlight/components/Head.astro';
+
+const { entry, id, lastUpdated } = Astro.locals.starlightRoute;
+const site = 'https://tuffcli.dev/';
+const url = new URL(Astro.url.pathname, site).href;
+const author = { '@type': 'Person', name: 'Kannan Kalidasan', url: 'https://github.com/kannandreams' };
+
+const isDoc = id !== '' && id !== '404' && id !== 'blog' && !id.startsWith('blog/');
+
+const structuredData = isDoc
+  ? JSON.stringify({
+      '@context': 'https://schema.org',
+      '@graph': [
+        {
+          '@type': 'TechArticle',
+          headline: entry.data.title,
+          description: entry.data.description,
+          url,
+          mainEntityOfPage: url,
+          image: `${site}img/tuff-readme-banner.png`,
+          inLanguage: 'en',
+          author,
+          publisher: author,
+          isPartOf: { '@type': 'WebSite', name: 'Tuff', url: site },
+          about: { '@type': 'SoftwareApplication', name: 'Tuff', url: site },
+          ...(lastUpdated ? { dateModified: lastUpdated.toISOString() } : {}),
+        },
+        {
+          '@type': 'BreadcrumbList',
+          itemListElement: [
+            { '@type': 'ListItem', position: 1, name: 'Tuff', item: site },
+            { '@type': 'ListItem', position: 2, name: entry.data.title, item: url },
+          ],
+        },
+      ],
+    }).replace(/</g, '\\u003c')
+  : undefined;
+---
+
+<Default />
+{structuredData && <script type="application/ld+json" set:html={structuredData} />}
