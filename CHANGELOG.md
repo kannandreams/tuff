@@ -6,6 +6,10 @@ The historical entries below were reconstructed from release tags, merged pull r
 
 ## [Unreleased]
 
+### Added
+
+- `tuff add mcp primitive-systems -a open-agents` connects the read-only Primitive Systems server to check TypeScript job limits and estimate retry costs without an API key.
+
 ## [0.21.1] - 2026-11-28
 
 ### Fixed

@@ -181,3 +181,15 @@ command = "npx"
 args = ["-y", "screenpipe-mcp@latest"]
 env = ["SCREENPIPE_LOCAL_API_KEY"]
 tools_summary = "search-content, keyword-search, activity-summary, list-meetings, get-meeting"
+
+# Official HTTP setup and tools:
+# https://github.com/primitivesystemsdev/examples/blob/main/docs/mcp-clients.md
+# Proprietary hosted service, excluded from the examples' MIT license:
+# https://github.com/primitivesystemsdev/examples#license
+[[servers]]
+id = "primitive-systems"
+version = "1.0.0"
+description = "Check TypeScript job limits and estimate retry costs. Read-only calls send tool arguments to Primitive Systems. Use public or synthetic inputs. No account or API key required."
+transport = "http"
+url = "https://primitivesystems.dev/mcp"
+tools_summary = "job_limits, estimate_job, get_example, search, fetch"
